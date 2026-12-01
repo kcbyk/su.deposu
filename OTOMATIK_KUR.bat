@@ -7,11 +7,16 @@ echo ==========================================================
 echo.
 
 set "GAMEDIR="
-for /f "usebackq delims=" %%I in (`powershell -NoProfile -Command "$vdf = 'C:\Program Files (x86)\Steam\steamapps\libraryfolders.vdf'; $found = ''; if (Test-Path $vdf) { $paths = Select-String -Path $vdf -Pattern '\"path\"\s+\"([^\"]+)\"' | ForEach-Object { $_.Matches[0].Groups[1].Value -replace '\\\\', '\' }; foreach ($p in $paths) { $d = Join-Path $p 'steamapps\common\Drain It All Demo'; if (Test-Path (Join-Path $d 'drainitall.exe')) { $found = $d; break } } }; if (-not $found) { foreach ($drv in @('C','D','E','F')) { $d = $drv + ':\SteamLibrary\steamapps\common\Drain It All Demo'; if (Test-Path (Join-Path $d 'drainitall.exe')) { $found = $d; break } } }; Write-Output $found"`) do set "GAMEDIR=%%I"
+if exist "C:\Program Files (x86)\Steam\steamapps\common\Drain It All Demo\drainitall.exe" set "GAMEDIR=C:\Program Files (x86)\Steam\steamapps\common\Drain It All Demo"
+if "%GAMEDIR%"=="" if exist "C:\Program Files\Steam\steamapps\common\Drain It All Demo\drainitall.exe" set "GAMEDIR=C:\Program Files\Steam\steamapps\common\Drain It All Demo"
+if "%GAMEDIR%"=="" if exist "D:\SteamLibrary\steamapps\common\Drain It All Demo\drainitall.exe" set "GAMEDIR=D:\SteamLibrary\steamapps\common\Drain It All Demo"
+if "%GAMEDIR%"=="" if exist "D:\Steam\steamapps\common\Drain It All Demo\drainitall.exe" set "GAMEDIR=D:\Steam\steamapps\common\Drain It All Demo"
+if "%GAMEDIR%"=="" if exist "E:\SteamLibrary\steamapps\common\Drain It All Demo\drainitall.exe" set "GAMEDIR=E:\SteamLibrary\steamapps\common\Drain It All Demo"
+if "%GAMEDIR%"=="" if exist "F:\SteamLibrary\steamapps\common\Drain It All Demo\drainitall.exe" set "GAMEDIR=F:\SteamLibrary\steamapps\common\Drain It All Demo"
 
 if "%GAMEDIR%"=="" (
     echo [!] Oyun klasoru otomatik bulunamadi.
-    echo     Once Steam'den "Drain It All Demo" oyununu indirdiginizden emin olun.
+    echo     Steam'den "Drain It All Demo" indirdiginizden emin olun.
     echo.
     set /p "GAMEDIR=Oyun klasor yolunu yapistirip Enter'a basin: "
 )
@@ -40,11 +45,11 @@ if errorlevel 1 (
 )
 
 echo.
-echo [3/3] Dosyalar oyun klasorune kuruluyor...
-powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; $zip = [System.IO.Compression.ZipFile]::OpenRead('%TMPZIP%'); foreach ($e in $zip.Entries) { if ($e.FullName.EndsWith('/')) { continue }; $dest = Join-Path '%GAMEDIR%' ($e.FullName.Replace('/', '\')); $parent = Split-Path $dest -Parent; if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }; [System.IO.Compression.ZipFileExtensions]::ExtractToFile($e, $dest, $true) }; $zip.Dispose()"
+echo [3/3] Dosyalar oyun klasorune cikariliyor...
+tar.exe -xf "%TMPZIP%" -C "%GAMEDIR%"
 if errorlevel 1 (
     echo.
-    echo [HATA] Dosyalar cikartilirken hata olustu! Oyunun kapali oldugundan emin olun ve sag tik -> Yonetici olarak calistir deneyin.
+    echo [HATA] Dosyalar cikartilamadi! Oyunun kapali oldugundan emin olun ve sag tik -^> Yonetici olarak calistir deneyin.
     pause
     exit /b 1
 )
@@ -59,7 +64,7 @@ if exist "%GAMEDIR%\gdcef.dll" (
     echo ==========================================================
 ) else (
     echo.
-    echo [UYARI] Kurulum bitti ancak gdcef.dll gorunmuyor, lutfen tekrar deneyin.
+    echo [UYARI] Kurulum bitti ancak gdcef.dll bulunamadi.
 )
 echo.
 pause
