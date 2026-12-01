@@ -1,0 +1,41 @@
+==========================================================
+   DRAIN IT ALL - OZEL CO-OP + iOS TELEFON + 3D RADYO MODU
+==========================================================
+
+KURULUM ADIMLARI:
+1. Steam'den "Drain It All Demo" oyununu ucretsiz olarak indirin.
+2. Steam kutuphanenizde "Drain It All Demo"ya sag tiklayin:
+   Yonet -> Yerel dosyalara goz at
+   (Genellikle: C:\Program Files (x86)\Steam\steamapps\common\Drain It All Demo)
+3. Bu klasordeki TUM dosya ve klasorleri (KURULUM_OKU.txt haric:
+   drainitall.pck, gdcef.dll, libcef.dll, locales, cef-licenses vb.)
+   oyunun kurulu oldugu klasore kopyalayin.
+4. "Hedefteki dosyalari degistir" sorusu cikarsa EVET / DEGISTIR deyin.
+5. Oyunu Steam uzerinden baslatin! (Ilk acilista otomatik Tam Ekran + 120 FPS ayarlanir.)
+
+----------------------------------------------------------
+NASIL BIRLIKTE (CO-OP) OYNANIR?
+----------------------------------------------------------
+- Steam acikken oyunu baslatin.
+- Ana menude "Ortak" (Co-op) butonu artik aciktir.
+- Bir kisi "Oyun Kur" (Host) secer, digeri "Oyuna Katil" (Join) uzerinden
+  Steam lobisine veya LAN IP'si ile katilir.
+
+----------------------------------------------------------
+KONTROLLER VE YENI OZELLIKLER:
+----------------------------------------------------------
+[J]             : iOS Telefonu acar / kapatir (YouTube, YT Music, Google,
+                  Play Store, Apple Music, Baraj Durumu, Notlar, Hesap Makinesi)
+[ESC]           : Acik telefonu kapatir
+[G]             : Radyoya bakarken eline alir / elindeyken baktigin yere koyar
+[H]             : Radyo kaybolursa engellere takilmadan ucarak eline gelir
+[E] (kisa bas)  : Radyoda sonraki sarkiya gecer
+[E] (basili tut): Radyoyu acar / kapatir
+[Yukari / Asagi Ok] veya [+ / -] : Radyo sesini %0 - %150 arasi ayarlar
+
+NOTLAR:
+- Telefondan actiginiz YouTube, YT Music, Deezer veya Audius seslerinin TAMAMI
+  oyundaki 3D radyodan cikar; radyodan uzaklastikca ses gercekci sekilde azalir.
+- Co-op oynarken siz veya arkadasiniz yeni bir sarki/YouTube videosu actiginda
+  diger oyuncunun radyosu otomatik olarak o sarkiya gecer (ortak dinleme).
+- Demo su siniri (%99), magaza kilitleri (11 esya) ve DEMO filigranlari kaldirilmistir.
